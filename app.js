@@ -235,6 +235,7 @@
         if (status !== 'ok' && status !== 'duplicate') throw new Error('unexpected response');
         store('local', DONE_KEY, '1');
         store('session', PROGRESS_KEY, null);
+        try { renderResult(state.answers.slice()); } catch (e) { /* результат — додатковий, його збій не має заважати */ }
         state.answers = new Array(TOTAL).fill(null);
         state.token = null;
         show('screen-done');
@@ -243,6 +244,77 @@
         setSaving('error', 'Перевірте підключення до інтернету й спробуйте ще раз. Ваші відповіді збережено лише у вашому браузері, тож їх не потрібно вводити заново.');
       })
       .then(function () { state.submitting = false; });
+  }
+
+  /* ---------- особистий результат (рахується лише в браузері, не зберігається) ---------- */
+
+  function position(v) {
+    if (v < 2.34) return 'у нижній третині шкали';
+    if (v <= 3.66) return 'у середній частині шкали';
+    return 'у верхній третині шкали';
+  }
+
+  function renderResult(answers) {
+    var box = $('result');
+    var list = $('result-list');
+    if (!box || !list || !S.validateAnswers(answers)) return;
+
+    var counts = S.emptyCounts();
+    S.addAnswers(counts, answers);
+    list.textContent = '';
+
+    S.BLOCKS.forEach(function (b) {
+      var v = S.blockIndex(b, counts);
+      if (v === null) return;
+
+      var item = document.createElement('div');
+      item.className = 'result-item';
+
+      var head = document.createElement('div');
+      head.className = 'result-head';
+      var name = document.createElement('span');
+      name.className = 'result-name';
+      name.textContent = b.title;
+      var score = document.createElement('span');
+      score.className = 'result-score';
+      score.textContent = S.fmt(v) + ' з 5';
+      head.appendChild(name);
+      head.appendChild(score);
+
+      var sub = document.createElement('p');
+      sub.className = 'result-sub';
+      sub.textContent = 'Показник: ' + b.indexName.toLowerCase();
+
+      var track = document.createElement('div');
+      track.className = 'result-track';
+      track.setAttribute('role', 'img');
+      track.setAttribute('aria-label', b.indexName + ': ' + S.fmt(v) + ' з 5');
+      var fill = document.createElement('div');
+      fill.className = 'result-fill';
+      fill.style.width = Math.max(0, Math.min(100, ((v - 1) / 4) * 100)) + '%';
+      track.appendChild(fill);
+
+      var scale = document.createElement('div');
+      scale.className = 'result-scale';
+      ['1', '3', '5'].forEach(function (t) {
+        var s = document.createElement('span');
+        s.textContent = t;
+        scale.appendChild(s);
+      });
+
+      var pos = document.createElement('p');
+      pos.className = 'result-pos';
+      pos.textContent = 'Ваші відповіді за цим блоком — ' + position(v) + '.';
+
+      item.appendChild(head);
+      item.appendChild(sub);
+      item.appendChild(track);
+      item.appendChild(scale);
+      item.appendChild(pos);
+      list.appendChild(item);
+    });
+
+    box.hidden = false;
   }
 
   /* ---------- події ---------- */
