@@ -11,6 +11,6 @@
  * НІКОЛИ не вставляйте сюди "service_role" / "secret" ключ чи пароль бази даних.
  */
 window.APP_CONFIG = {
-  SUPABASE_URL: 'YOUR_SUPABASE_URL',
-  SUPABASE_ANON_KEY: 'YOUR_SUPABASE_ANON_KEY'
+  SUPABASE_URL: 'https://kwkagdqfpaxicounrodv.supabase.co/rest/v1/',
+  SUPABASE_ANON_KEY: 'sb_publishable_PerA5v9mH7hWTgR5DeLyNA_MO11lLRr'
 };
