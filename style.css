@@ -198,6 +198,21 @@ fieldset.question { border: 0; padding: 0; margin: 0; min-width: 0; }
 }
 @media (prefers-color-scheme: dark) { .check { color: #0c1f13; } }
 
+/* Особистий результат */
+.result { text-align: left; margin: 26px 0 8px; }
+.result-title { font-size: 1.2rem; margin: 0 0 6px; }
+.no-top { margin-top: 0; }
+.result-list { display: grid; gap: 12px; margin-top: 16px; }
+.result-item { background: var(--surface-2); border-radius: 14px; padding: 14px 16px; }
+.result-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.result-name { font-weight: 650; }
+.result-score { font-weight: 700; color: var(--primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.result-sub { color: var(--muted); font-size: .88rem; margin: 2px 0 10px; }
+.result-track { position: relative; height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; }
+.result-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 999px; }
+.result-scale { display: flex; justify-content: space-between; font-size: .75rem; color: var(--muted); margin-top: 4px; }
+.result-pos { font-size: .9rem; margin: 8px 0 0; }
+
 @media (max-width: 560px) {
   body { font-size: 16px; }
   .wrap { padding: 0 14px; }
